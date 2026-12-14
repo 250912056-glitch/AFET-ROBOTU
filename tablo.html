@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afet Robotu - Acil Durum Yönetim Tablosu</title>
+    <link rel="stylesheet" href="tablo.css">
+</head>
+<body>
+
+<div class="yonetim-paneli">
+    <div class="panel-baslik">
+        <h2>Acil Durum Kayıp & Eşleştirme Tablosu</h2>
+        <span class="kayit-sayaci">Toplam Kayıt: 0</span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Fotoğraf</th>
+                <th>Ad Soyad</th>
+                <th>Eşkal / Konum</th>
+                <th>İletişim</th>
+                <th>Kaynak</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody id="tabloVerileri">
+            <!-- Veriler tablo.js tarafından otomatik buraya yüklenecek -->
+        </tbody>
+    </table>
+</div>
+
+<!-- JavaScript veritabanı ve eşleştirme motorunu bağlıyoruz -->
+<script src="tablo.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* Sadece Kişi 4'ün Yönetim Tablosu Tasarım Kodları */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    padding: 20px;
+}
+
+.yonetim-paneli {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.panel-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.panel-baslik h2 {
+    color: #1a202c;
+    font-size: 18px;
+}
+
+.kayit-sayaci {
+    background-color: #2b6cb0;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #2d3748;
+    color: #ffffff;
+}
+
+th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #f7fafc;
+}
+
+.kisi-foto {
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+    background-color: #edf2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #4a5568;
+    font-weight: bold;
+}
+
+.durum-etiket {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.bekliyor {
+    background-color: #fefcbf;
+    color: #975a16;
+}
+
+.eslesti {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.kamera-tespit {
+    background-color: #fed7d7;
+    color: #9b2c2c;
+}

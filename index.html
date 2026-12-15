@@ -4,405 +4,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afet Robotu - Ana Komuta Merkezi</title>
+    <title>AR-KUT | Afet Arama-Kurtarma Komuta Merkezi</title>
     <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #161f33;
+            --border-subtle: #1f2937;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-red: #ef4444;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top center, #111c33 0%, var(--bg-main) 70%);
+            color: var(--text-primary);
             margin: 0;
-            padding: 25px 20px;
+            padding: 20px;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
         }
-        /* Üst Donanım & Acil Durdurma Barı */
-        .ust-durum-bari {
+
+        .container {
             width: 100%;
-            max-width: 960px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 12px 18px;
+            max-width: 1120px;
+        }
+
+        /* Üst Telemetri & Sistem Çıkış Şeridi */
+        .top-bar {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 20px;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 25px;
-            box-sizing: border-box;
-        }
-        .baglanti-grup {
-            display: flex;
             flex-wrap: wrap;
-            gap: 16px;
-            font-size: 13px;
-            color: #cbd5e1;
+            gap: 12px;
+            margin-bottom: 28px;
         }
-        .durum-nokta {
-            display: inline-block;
-            width: 9px;
-            height: 9px;
+
+        .telemetry-list {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .telemetry-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #f59e0b;
-            margin-right: 6px;
-            box-shadow: 0 0 6px #f59e0b;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
         }
-        .btn-acil-durdur {
-            background: #dc2626;
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-estop {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
             color: #fff;
-            border: 2px solid #fca5a5;
-            font-weight: 800;
-            font-size: 13px;
-            padding: 8px 16px;
+            border: 1px solid #f87171;
+            padding: 8px 14px;
             border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
-            letter-spacing: 0.5px;
-            transition: transform 0.1s, background 0.2s;
+            transition: all 0.2s;
         }
-        .btn-acil-durdur:hover { background: #b91c1c; transform: scale(1.03); }
+        .btn-estop:hover { transform: translateY(-1px); }
 
-        .baslik-alani {
-            text-align: center;
-            max-width: 760px;
-            margin-bottom: 25px;
+        .btn-system-exit {
+            background: #1f2937;
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        .baslik-alani h1 {
+        .btn-system-exit:hover {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        /* Başlık Alanı */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .system-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .header h1 {
             margin: 0 0 8px 0;
-            font-size: 28px;
-            color: #38bdf8;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
-        .baslik-alani p {
+        .header p {
             margin: 0;
-            color: #94a3b8;
-            font-size: 15px;
+            color: var(--text-secondary);
+            font-size: 14px;
         }
 
-        /* Canlı İstatistik Sayaçları */
-        .istatistik-izgara {
+        /* Canlı İstatistik Kartları */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            width: 100%;
-            max-width: 960px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
         }
-        .stat-kutu {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 15px 20px;
-            text-align: center;
-        }
-        .stat-sayi {
-            font-size: 28px;
-            font-weight: 800;
-            color: #38bdf8;
-            display: block;
-        }
-        .stat-sayi.kirmizi { color: #f87171; }
-        .stat-sayi.yesil { color: #34d399; }
-        .stat-etiket {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-top: 4px;
-            display: block;
-        }
-
-        /* Modül Kartları */
-        .kart-izgara {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 20px;
-            width: 100%;
-            max-width: 960px;
-        }
-        .modul-kart {
-            background: #1e293b;
-            border: 1px solid #334155;
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-info span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .stat-info strong {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .stat-card.alert strong { color: #f87171; }
+        .stat-card.success strong { color: #34d399; }
+        .stat-icon { font-size: 22px; opacity: 0.8; }
+
+        /* Ana Operasyon Modülleri */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
             padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.25s ease;
         }
-        .modul-kart:hover { transform: translateY(-4px); border-color: #38bdf8; }
-        .kart-acil {
-            border-color: #10b981;
-            background: linear-gradient(180deg, #1e293b 0%, #064e3b33 100%);
+        .module-card:hover {
+            background: var(--bg-card-hover);
+            border-color: #374151;
+            transform: translateY(-3px);
         }
-        .etiket {
+        .module-card.featured {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-card) 100%);
+        }
+
+        .module-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
             display: inline-block;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            width: fit-content;
         }
-        .etiket-1 { background: #1d4ed8; color: #dbeafe; }
-        .etiket-2 { background: #b91c1c; color: #fee2e2; }
-        .etiket-4 { background: #047857; color: #d1fae5; }
+        .tag-blue { color: #60a5fa; }
+        .tag-red { color: #f87171; }
+        .tag-emerald { color: #34d399; }
 
-        .modul-kart h2 { margin: 0 0 10px 0; font-size: 20px; }
-        .modul-kart p { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 0 0 20px 0; }
+        .module-card h2 {
+            margin: 0 0 10px 0;
+            font-size: 19px;
+            font-weight: 600;
+        }
+        .module-card p {
+            margin: 0 0 22px 0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
 
-        .buton-grubu { display: flex; flex-direction: column; gap: 10px; }
-        .alt-buton-satiri { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        /* Her Kartta Giriş + Çıkış Yan Yana */
+        .card-main-actions {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 8px;
+        }
 
-        .btn-ac {
+        .btn-primary {
             display: block;
             text-align: center;
-            background: #38bdf8;
-            color: #0f172a;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 12px;
-            border-radius: 8px;
-            transition: background 0.2s;
-        }
-        .btn-ac:hover { background: #7dd3fc; }
-        .btn-acil { background: #10b981; color: #022c22; }
-        .btn-acil:hover { background: #34d399; }
-
-        .btn-ikincil {
-            display: block;
-            text-align: center;
-            background: transparent;
-            color: #34d399;
-            border: 1px solid #10b981;
+            background: #2563eb;
+            color: #fff;
             text-decoration: none;
             font-weight: 600;
-            font-size: 13px;
-            padding: 9px 6px;
+            font-size: 13.5px;
+            padding: 11px 12px;
             border-radius: 8px;
-            cursor: pointer;
             transition: background 0.2s;
         }
-        .btn-ikincil:hover { background: #10b98122; }
+        .btn-primary:hover { background: #1d4ed8; }
 
-        .btn-cikar {
-            background: transparent;
-            color: #38bdf8;
-            border: 1px solid #38bdf8;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 9px 6px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-cikar:hover { background: #38bdf822; }
+        .btn-emerald { background: #059669; }
+        .btn-emerald:hover { background: #047857; }
 
-        .btn-sil {
-            background: transparent;
+        .btn-card-exit {
+            background: rgba(239, 68, 68, 0.12);
             color: #f87171;
-            border: 1px solid #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
             font-family: inherit;
             font-weight: 600;
             font-size: 13px;
-            padding: 9px 6px;
+            padding: 11px 8px;
             border-radius: 8px;
             cursor: pointer;
-            transition: background 0.2s;
-            grid-column: span 2;
+            transition: all 0.2s;
         }
-        .btn-sil:hover { background: #ef444422; }
+        .btn-card-exit:hover {
+            background: #dc2626;
+            color: #fff;
+        }
 
-        /* Sunum & Rapor Araç Çubuğu */
-        .sunum-araclari {
-            width: 100%;
-            max-width: 960px;
-            margin-top: 25px;
-            background: #1e293b;
-            border: 1px dashed #475569;
+        .sub-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-outline {
+            display: block;
+            text-align: center;
+            background: transparent;
+            border: 1px solid #374151;
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: #1f2937;
+            color: #fff;
+        }
+        .btn-outline.danger {
+            grid-column: span 2;
+            border-color: rgba(239, 68, 68, 0.35);
+            color: #f87171;
+        }
+        .btn-outline.danger:hover {
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        /* Alt Hızlı Araçlar Çubuğu */
+        .toolbar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 14px 20px;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 12px;
-            box-sizing: border-box;
         }
-        .sunum-araclari span { font-size: 14px; color: #cbd5e1; font-weight: 600; }
-        .arac-butonlar { display: flex; flex-wrap: wrap; gap: 10px; }
-        .btn-arac {
-            background: #334155;
-            color: #f8fafc;
-            border: 1px solid #475569;
-            padding: 9px 14px;
-            border-radius: 8px;
+        .toolbar-title {
             font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .toolbar-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-tool {
+            background: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s;
         }
-        .btn-arac:hover { background: #475569; }
-        .btn-demo { background: #6366f1; border-color: #818cf8; }
-        .btn-demo:hover { background: #4f46e5; }
+        .btn-tool:hover { background: #374151; }
+        .btn-tool.highlight {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Üst Donanım & Acil Durdurma Barı -->
-    <div class="ust-durum-bari">
-        <div class="baglanti-grup">
-            <span><span class="durum-nokta"></span>Ağ: <strong>AfetRobotu_Ag</strong></span>
-            <span><span class="durum-nokta"></span>Motor ESP32: <strong>192.168.4.1</strong></span>
-            <span><span class="durum-nokta"></span>Kamera ESP32-CAM: <strong>192.168.4.2</strong></span>
+<div class="container">
+    <!-- Üst Telemetri & Sistem Çıkış Şeridi -->
+    <div class="top-bar">
+        <div class="telemetry-list">
+            <div class="telemetry-item"><span class="pulse-dot"></span>Ağ: <strong>AfetRobotu_Ag</strong></div>
+            <div class="telemetry-item"><span class="pulse-dot"></span>Sürüş: <strong>192.168.4.1</strong></div>
+            <div class="telemetry-item"><span class="pulse-dot"></span>Kamera: <strong>192.168.4.2</strong></div>
         </div>
-        <button type="button" class="btn-acil-durdur" onclick="acilDurdur()">🛑 ROBOTU ACİL DURDUR</button>
-    </div>
-
-    <div class="baslik-alani">
-        <h1>Afet Arama-Kurtarma Robotu Komuta Merkezi</h1>
-        <p>Tüm ekip modüllerine tek ekrandan erişim sağlayın. Girilen ihbarlar ve kamera tespitleri anlık senkronize edilir.</p>
-    </div>
-
-    <!-- Canlı İstatistik Özeti -->
-    <div class="istatistik-izgara">
-        <div class="stat-kutu">
-            <span class="stat-sayi" id="statToplam">0</span>
-            <span class="stat-etiket">Toplam Kayıtlı İhbar</span>
-        </div>
-        <div class="stat-kutu">
-            <span class="stat-sayi kirmizi" id="statTespit">0</span>
-            <span class="stat-etiket">Enkazda Tespit Edilen</span>
-        </div>
-        <div class="stat-kutu">
-            <span class="stat-sayi yesil" id="statKurtarilan">0</span>
-            <span class="stat-etiket">Eşleşen / Kurtarılan</span>
+        <div class="top-actions">
+            <button type="button" class="btn-estop" onclick="acilDurdur()">ACİL DURDUR (STOP)</button>
+            <button type="button" class="btn-system-exit" onclick="sistemdenCik()">✕ Sistemden Çık</button>
         </div>
     </div>
 
-    <!-- Modül Kartları -->
-    <div class="kart-izgara">
-        <div class="modul-kart">
+    <!-- Başlık -->
+    <div class="header">
+        <span class="system-badge">AR-KUT OPERASYON SİSTEMİ v1.0</span>
+        <h1>Afet Arama-Kurtarma Komuta Merkezi</h1>
+        <p>Saha ihbarları, robot telemetrisi ve afetzede eşleştirme merkezi</p>
+    </div>
+
+    <!-- Canlı İstatistikler -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-info">
+                <span>Toplam Kayıtlı İhbar</span>
+                <strong id="statToplam">0</strong>
+            </div>
+            <div class="stat-icon">📋</div>
+        </div>
+        <div class="stat-card alert">
+            <div class="stat-info">
+                <span>Enkazda Tespit Edilen</span>
+                <strong id="statTespit">0</strong>
+            </div>
+            <div class="stat-icon">📡</div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-info">
+                <span>Eşleşen / Kurtarılan</span>
+                <strong id="statKurtarilan">0</strong>
+            </div>
+            <div class="stat-icon">✅</div>
+        </div>
+    </div>
+
+    <!-- 3 Ana Modül Kartı (Her Birinde Giriş + Çıkış Butonu Var) -->
+    <div class="modules-grid">
+        <!-- Modül 1 -->
+        <div class="module-card">
             <div>
-                <span class="etiket etiket-1">Kişi 1 • İhbar Girişi (Yol A)</span>
+                <span class="module-tag tag-blue">MODÜL 01 • SAHA İHBAR</span>
                 <h2>Kayıp Bildirim Formu</h2>
-                <p>Vatandaşların veya saha ekiplerinin kayıp kişi bilgilerini, eşkalini ve fotoğrafını sisteme girdiği ekran.</p>
+                <p>Afetzede yakınlarının veya saha ekiplerinin kayıp kişi kimlik, son konum ve eşkal bilgilerini sisteme aktardığı giriş noktası.</p>
             </div>
-            <a href="form.html" target="_blank" class="btn-ac">Form Ekranını Aç →</a>
+            <div class="card-main-actions">
+                <a href="form.html" class="btn-primary">Giriş Yap →</a>
+                <button type="button" class="btn-card-exit" onclick="modulCikis('Kayıp Bildirim Formu')">✕ Çıkış</button>
+            </div>
         </div>
 
-        <div class="modul-kart">
+        <!-- Modül 2 -->
+        <div class="module-card">
             <div>
-                <span class="etiket etiket-2">Kişi 2 • Operatör & Kamera (Yol B)</span>
-                <h2>Robot Kontrol Paneli</h2>
-                <p>ESP32-CAM canlı kamera yayını, karanlık enkaz flaşı kontrolü, robot sürüş tuşları ve anlık kişi işaretleme ekranı.</p>
+                <span class="module-tag tag-red">MODÜL 02 • ROBOT & TELEMETRİ</span>
+                <h2>Operatör Kontrol Paneli</h2>
+                <p>ESP32-CAM canlı enkaz görüntüsü, yüksek güçlü LED aydınlatma kontrolü, sürüş manevraları ve canlı kişi işaretleme konsolu.</p>
             </div>
-            <a href="kontrol.html" target="_blank" class="btn-ac">Kontrol Panelini Aç →</a>
+            <div class="card-main-actions">
+                <a href="kontrol.html" class="btn-primary">Giriş Yap →</a>
+                <button type="button" class="btn-card-exit" onclick="modulCikis('Operatör Kontrol Paneli')">✕ Çıkış</button>
+            </div>
         </div>
 
-        <div class="modul-kart kart-acil">
+        <!-- Modül 3 -->
+        <div class="module-card featured">
             <div>
-                <span class="etiket etiket-4">Kişi 4 • Merkez Veritabanı</span>
-                <h2>Acil Durum Kayıp Eşleştirme Tablosu</h2>
-                <p>Gelen tüm kayıp ihbarlarının ve kamera tespitlerinin toplandığı, canlı eşleştirme ve durum takibi yapılan ana panel.</p>
+                <span class="module-tag tag-emerald">MODÜL 03 • KRİZ VERİTABANI</span>
+                <h2>Kayıp Eşleştirme Tablosu</h2>
+                <p>Gelen tüm ihbarların ve robot kamera tespitlerinin çapraz eşleştirildiği, anlık durum takibi ve raporlama yapılan ana merkez.</p>
             </div>
-            <div class="buton-grubu">
-                <a href="tablo.html" target="_blank" class="btn-ac btn-acil">Eşleştirme Tablosunu Aç →</a>
-                <div class="alt-buton-satiri">
-                    <a href="form.html" target="_blank" class="btn-ikincil">+ Kayıt Ekle</a>
-                    <button type="button" class="btn-cikar" onclick="tabloyaCikar()">📤 Tabloya Çıkar</button>
-                    <button type="button" class="btn-sil" onclick="tumKayitlariSil()">🗑️ Tüm Kayıtları Sil</button>
+            <div>
+                <div class="card-main-actions">
+                    <a href="tablo.html" class="btn-primary btn-emerald">Giriş Yap →</a>
+                    <button type="button" class="btn-card-exit" onclick="modulCikis('Kayıp Eşleştirme Tablosu')">✕ Çıkış</button>
+                </div>
+                <div class="sub-actions">
+                    <a href="form.html" class="btn-outline">+ Kayıt Ekle</a>
+                    <button type="button" class="btn-outline" onclick="tabloyaCikar()">📤 Tabloya Çıkar</button>
+                    <button type="button" class="btn-outline danger" onclick="tumKayitlariSil()">Tüm Kayıtları Temizle</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Sunum & Hızlı Yönetim Araçları -->
-    <div class="sunum-araclari">
-        <span>🛠️ Saha & Sunum Hızlı Araçları:</span>
-        <div class="arac-butonlar">
-            <button type="button" class="btn-arac btn-demo" onclick="demoVerisiYukle()">⚡ Demo Verisi Yükle</button>
-            <button type="button" class="btn-arac" onclick="tabloyaCikar()">📤 Tabloya Çıkar (Excel / CSV)</button>
-            <button type="button" class="btn-arac" onclick="alarmSesiCal()">🔔 Alarm Testi</button>
+    <!-- Alt Hızlı Araçlar -->
+    <div class="toolbar">
+        <span class="toolbar-title">Operasyon & Simülasyon Araçları</span>
+        <div class="toolbar-buttons">
+            <button type="button" class="btn-tool highlight" onclick="demoVerisiYukle()">⚡ Demo Verisi Yükle</button>
+            <button type="button" class="btn-tool" onclick="tabloyaCikar()">📥 CSV Rapor İndir</button>
+            <button type="button" class="btn-tool" onclick="alarmSesiCal()">🔔 Uyarı Sesi Testi</button>
         </div>
     </div>
+</div>
 
-    <script>
-        function kayitlariGetir() {
-            return JSON.parse(localStorage.getItem('afetKayitlari')) || [];
+<script>
+    function kayitlariGetir() {
+        return JSON.parse(localStorage.getItem('afetKayitlari')) || [];
+    }
+
+    function istatistikGuncelle() {
+        const kayitlar = kayitlariGetir();
+        document.getElementById('statToplam').textContent = kayitlar.length;
+        const tespitSayisi = kayitlar.filter(k => (k.durum || '').includes('Tespit') || (k.kaynak || '').includes('Kamera')).length;
+        const kurtarilanSayisi = kayitlar.filter(k => (k.durum || '').includes('Kurtarıldı') || (k.durum || '').includes('Eşleşti')).length;
+        document.getElementById('statTespit').textContent = tespitSayisi;
+        document.getElementById('statKurtarilan').textContent = kurtarilanSayisi;
+    }
+
+    function modulCikis(modulAdi) {
+        alert(modulAdi + " oturumu sonlandırıldı. Ana Komuta Merkezindesiniz.");
+    }
+
+    function sistemdenCik() {
+        if (confirm("Komuta Merkezi oturumunu kapatıp çıkış yapmak istiyor musunuz?")) {
+            window.close();
+            document.body.innerHTML = "<div style='text-align:center; margin-top:20vh; font-family:sans-serif;'><h2>Oturum Kapatıldı</h2><p style='color:#9ca3af;'>Tekrar giriş yapmak için sayfayı yenileyin.</p><button onclick='location.reload()' style='padding:10px 20px; border-radius:8px; border:none; background:#2563eb; color:white; cursor:pointer; font-weight:bold;'>Tekrar Giriş Yap</button></div>";
         }
+    }
 
-        function istatistikGuncelle() {
-            const kayitlar = kayitlariGetir();
-            document.getElementById('statToplam').textContent = kayitlar.length;
-            const tespitSayisi = kayitlar.filter(k => (k.durum || '').includes('Tespit') || (k.kaynak || '').includes('Kamera')).length;
-            const kurtarilanSayisi = kayitlar.filter(k => (k.durum || '').includes('Kurtarıldı') || (k.durum || '').includes('Eşleşti')).length;
-            document.getElementById('statTespit').textContent = tespitSayisi;
-            document.getElementById('statKurtarilan').textContent = kurtarilanSayisi;
+    function acilDurdur() {
+        fetch('http://192.168.4.1/dur', { mode: 'no-cors' }).catch(() => {});
+        alert("ACİL DURDURMA KOMUTU İLETİLDİ: Robot sürüş motorları kilitlendi.");
+    }
+
+    function alarmSesiCal() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.25, 0.5].forEach(gecikme => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(880, ctx.currentTime + gecikme);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime + gecikme);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + gecikme);
+            osc.stop(ctx.currentTime + gecikme + 0.18);
+        });
+    }
+
+    function demoVerisiYukle() {
+        const ornekler = [
+            { id: 101, adSoyad: "Ahmet Yılmaz", yas: "34", konum: "Atatürk Mah. B Blok Enkazı", eskal: "Mavi mont, siyah pantolon", durum: "Enkazda Tespit Edildi", kaynak: "ESP32-CAM Tespit", tarih: new Date().toLocaleTimeString('tr-TR') },
+            { id: 102, adSoyad: "Zeynep Kaya", yas: "12", konum: "Cumhuriyet Cad. No:14", eskal: "Kırmızı kazak, okul çantası", durum: "Kurtarıldı / Eşleşti", kaynak: "Vatandaş İhbarı + Kamera", tarih: new Date().toLocaleTimeString('tr-TR') },
+            { id: 103, adSoyad: "Mehmet Demir", yas: "68", konum: "İstasyon Sok. 2. Kat", eskal: "Gri ceket, bastonlu", durum: "Aranıyor", kaynak: "Vatandaş Formu", tarih: new Date().toLocaleTimeString('tr-TR') },
+            { id: 104, adSoyad: "Bilinmeyen Afetzede #1", yas: "Bilinmiyor", konum: "Kuzey Sektör Koridor 3", eskal: "Sarı baret, hareket tespit edildi", durum: "Enkazda Tespit Edildi", kaynak: "ESP32-CAM Tespit", tarih: new Date().toLocaleTimeString('tr-TR') }
+        ];
+        localStorage.setItem('afetKayitlari', JSON.stringify(ornekler));
+        istatistikGuncelle();
+        alarmSesiCal();
+        alert("4 adet örnek saha ihbarı ve kamera tespiti kaydı sisteme yüklendi.");
+    }
+
+    function tabloyaCikar() {
+        const kayitlar = kayitlariGetir();
+        if (kayitlar.length === 0) {
+            alert("Dışa aktarılacak kayıt bulunamadı. Önce kayıt ekleyin veya Demo Verisi Yükle butonunu kullanın.");
+            return;
         }
+        let csv = "\uFEFFID;Ad Soyad;Yaş;Konum;Eşkal;Durum;Kaynak;Saat\n";
+        kayitlar.forEach(k => {
+            csv += `${k.id || ''};${k.adSoyad || ''};${k.yas || ''};${k.konum || ''};${k.eskal || ''};${k.durum || ''};${k.kaynak || ''};${k.tarih || ''}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `AR-KUT_Kayip_Eslestirme_Raporu_${new Date().toLocaleDateString('tr-TR')}.csv`;
+        link.click();
+    }
 
-        function acilDurdur() {
-            fetch('http://192.168.4.1/dur', { mode: 'no-cors' }).catch(() => {});
-            alert("🛑 ACİL DURDURMA KOMUTU GÖNDERİLDİ! Robot motorları kilitlendi.");
-        }
-
-        function alarmSesiCal() {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            [0, 0.25, 0.5].forEach(gecikme => {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(880, ctx.currentTime + gecikme);
-                gain.gain.setValueAtTime(0.15, ctx.currentTime + gecikme);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(ctx.currentTime + gecikme);
-                osc.stop(ctx.currentTime + gecikme + 0.18);
-            });
-        }
-
-        function demoVerisiYukle() {
-            const ornekler = [
-                { id: 101, adSoyad: "Ahmet Yılmaz", yas: "34", konum: "Atatürk Mah. B Blok Enkazı", eskal: "Mavi mont, siyah pantolon", durum: "Enkazda Tespit Edildi", kaynak: "ESP32-CAM Tespit", tarih: new Date().toLocaleTimeString('tr-TR') },
-                { id: 102, adSoyad: "Zeynep Kaya", yas: "12", konum: "Cumhuriyet Cad. No:14", eskal: "Kırmızı kazak, okul çantası", durum: "Kurtarıldı / Eşleşti", kaynak: "Vatandaş İhbarı + Kamera", tarih: new Date().toLocaleTimeString('tr-TR') },
-                { id: 103, adSoyad: "Mehmet Demir", yas: "68", konum: "İstasyon Sok. 2. Kat", eskal: "Gri ceket, bastonlu", durum: "Aranıyor", kaynak: "Vatandaş Formu", tarih: new Date().toLocaleTimeString('tr-TR') },
-                { id: 104, adSoyad: "Bilinmeyen Afetzede #1", yas: "Bilinmiyor", konum: "Kuzey Sektör Koridor 3", eskal: "Sarı baret, hareket tespit edildi", durum: "Enkazda Tespit Edildi", kaynak: "ESP32-CAM Tespit", tarih: new Date().toLocaleTimeString('tr-TR') }
-            ];
-            localStorage.setItem('afetKayitlari', JSON.stringify(ornekler));
+    function tumKayitlariSil() {
+        if (confirm("Sistemdeki tüm kayıp ve tespit kayıtlarını kalıcı olarak silmek istiyor musunuz?")) {
+            localStorage.removeItem('afetKayitlari');
             istatistikGuncelle();
-            alarmSesiCal();
-            alert("⚡ 4 adet örnek afetzede ve kamera tespiti kaydı tabloya yüklendi!");
+            alert("Tüm kayıtlar temizlendi.");
         }
+    }
 
-        function tabloyaCikar() {
-            const kayitlar = kayitlariGetir();
-            if (kayitlar.length === 0) {
-                alert("Çıkarılacak kayıt bulunamadı. Önce kayıt ekleyin veya Demo Verisi Yükle butonuna basın.");
-                return;
-            }
-            let csv = "\uFEFFID;Ad Soyad;Yaş;Konum;Eşkal;Durum;Kaynak;Saat\n";
-            kayitlar.forEach(k => {
-                csv += `${k.id || ''};${k.adSoyad || ''};${k.yas || ''};${k.konum || ''};${k.eskal || ''};${k.durum || ''};${k.kaynak || ''};${k.tarih || ''}\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `Afet_Eslestirme_Tablosu_${new Date().toLocaleDateString('tr-TR')}.csv`;
-            link.click();
-        }
-
-        function tumKayitlariSil() {
-            if (confirm("Acil Durum Kayıp Eşleştirme Tablosundaki tüm kayıtları silmek istediğinize emin misiniz?")) {
-                localStorage.removeItem('afetKayitlari');
-                istatistikGuncelle();
-                alert("Tüm kayıp ve tespit kayıtları başarıyla silindi.");
-            }
-        }
-
-        window.addEventListener('storage', istatistikGuncelle);
-        document.addEventListener('DOMContentLoaded', istatistikGuncelle);
-    </script>
+    window.addEventListener('storage', istatistikGuncelle);
+    document.addEventListener('DOMContentLoaded', istatistikGuncelle);
+</script>
 
 </body>
 </html>

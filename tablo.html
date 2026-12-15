@@ -4,136 +4,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acil Durum Kayıp Eşleştirme Tablosu</title>
-    <link rel="stylesheet" href="tablo.css">
+    <title>AR-KUT | Kayıp Eşleştirme Tablosu</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-            margin: 0;
-            padding: 25px;
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --border-subtle: #1f2937;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
         }
-        .ust-bar {
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        /* Üst Navigasyon ve Çıkış Şeridi */
+        .nav-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            padding: 14px 24px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
         }
-        .ust-bar h1 {
-            margin: 0;
-            color: #38bdf8;
-            font-size: 24px;
+        .nav-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #34d399;
         }
-        .ust-aksiyonlar {
+        .nav-actions {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
             gap: 10px;
+            align-items: center;
         }
-        .btn-ust {
-            background: #1e293b;
-            color: #38bdf8;
-            border: 1px solid #38bdf8;
+        .btn-nav {
+            background: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
             padding: 8px 14px;
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
             transition: background 0.2s;
         }
-        .btn-ust:hover { background: #38bdf822; }
-        .btn-ust.yesil {
-            background: #10b981;
-            color: #022c22;
+        .btn-nav:hover { background: #374151; }
+        .btn-nav.emerald {
+            background: #059669;
+            color: #fff;
             border-color: #10b981;
         }
-        .btn-ust.yesil:hover { background: #34d399; }
+        .btn-nav.emerald:hover { background: #047857; }
+        .btn-exit {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-exit:hover { background: #b91c1c; }
 
-        .ekle-formu {
-            background: #1e293b;
-            border: 1px solid #10b981;
-            border-radius: 10px;
+        .content {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+        }
+
+        /* Hızlı Kayıt Ekleme Formu */
+        .add-form {
+            background: var(--bg-card);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 12px;
             padding: 18px;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
             gap: 12px;
             align-items: end;
         }
-        .form-grup {
+        .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
-        .form-grup label {
+        .form-group label {
             font-size: 12px;
-            color: #94a3b8;
+            color: var(--text-secondary);
             font-weight: 600;
         }
-        .form-grup input, .form-grup select {
-            background: #0f172a;
+        .form-group input, .form-group select {
+            background: var(--bg-main);
             border: 1px solid #334155;
-            color: #f8fafc;
+            color: var(--text-primary);
             padding: 9px 12px;
-            border-radius: 6px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
         }
-        .btn-ekle {
-            background: #10b981;
-            color: #022c22;
+        .btn-add {
+            background: #059669;
+            color: #fff;
             border: none;
             padding: 10px 16px;
-            border-radius: 6px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13.5px;
             cursor: pointer;
-            font-size: 14px;
+            transition: background 0.2s;
         }
-        .btn-ekle:hover { background: #34d399; }
+        .btn-add:hover { background: #047857; }
+
+        /* Tablo Tasarımı */
+        .table-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow-x: auto;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            background: #1e293b;
-            border-radius: 10px;
-            overflow: hidden;
         }
         th, td {
-            padding: 12px 15px;
+            padding: 13px 16px;
             text-align: left;
-            border-bottom: 1px solid #334155;
-            font-size: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13.5px;
         }
         th {
-            background: #020617;
-            color: #38bdf8;
-        }
-        .satir-tespit {
-            background: #7f1d1d44;
-        }
-        .btn-satir-sil {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
+            background: #0b1120;
+            color: var(--accent-blue);
             font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .btn-eslestir {
-            background: #3b82f6;
-            color: white;
+        .row-alert {
+            background: rgba(220, 38, 38, 0.14);
+        }
+        .btn-match {
+            background: #2563eb;
+            color: #fff;
             border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
             font-size: 12px;
-            margin-right: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 4px;
         }
+        .btn-del {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-del:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+
         @media print {
-            .ekle-formu, .ust-aksiyonlar, th:last-child, td:last-child { display: none !important; }
+            .nav-bar, .add-form, th:last-child, td:last-child { display: none !important; }
             body { background: #fff; color: #000; }
             table, th, td { border: 1px solid #ccc; color: #000; background: #fff; }
         }
@@ -141,60 +189,66 @@
 </head>
 <body>
 
-    <div class="ust-bar">
-        <h1>📋 Acil Durum Kayıp Eşleştirme Tablosu (<span id="kayitSayaci">0</span> Kayıt)</h1>
-        <div class="ust-aksiyonlar">
-            <button type="button" class="btn-ust yesil" onclick="tabloyaCikar()">📤 Tabloya Çıkar (Excel / CSV)</button>
-            <button type="button" class="btn-ust" onclick="window.print()">🖨️ Yazdır / PDF</button>
-            <a href="index.html" class="btn-ust">← Ana Komuta Merkezi</a>
+    <!-- Üst Çıkış ve Dışa Aktarma Şeridi -->
+    <div class="nav-bar">
+        <div class="nav-title">MODÜL 03 • Kayıp Eşleştirme Tablosu (<span id="kayitSayaci">0</span> Kayıt)</div>
+        <div class="nav-actions">
+            <button type="button" class="btn-nav emerald" onclick="tabloyaCikar()">📤 Tabloya Çıkar (CSV)</button>
+            <button type="button" class="btn-nav" onclick="window.print()">🖨️ Yazdır</button>
+            <a href="index.html" class="btn-exit">✕ Çıkış</a>
         </div>
     </div>
 
-    <!-- Doğrudan Tablo İçi Hızlı Kayıt Ekleme Formu -->
-    <form class="ekle-formu" id="hizliKayitFormu" onsubmit="hizliKayitEkle(event)">
-        <div class="form-grup">
-            <label>Ad Soyad / Tanım *</label>
-            <input type="text" id="yeniAd" placeholder="Örn: Ali Veli" required>
-        </div>
-        <div class="form-grup">
-            <label>Yaş</label>
-            <input type="text" id="yeniYas" placeholder="Örn: 28">
-        </div>
-        <div class="form-grup">
-            <label>Enkaz / Son Konum *</label>
-            <input type="text" id="yeniKonum" placeholder="Örn: A Blok 2. Kat" required>
-        </div>
-        <div class="form-grup">
-            <label>Eşkal / Kıyafet Bilgisi</label>
-            <input type="text" id="yeniEskal" placeholder="Örn: Yeşil mont">
-        </div>
-        <div class="form-grup">
-            <label>Durum</label>
-            <select id="yeniDurum">
-                <option value="Aranıyor">Aranıyor</option>
-                <option value="Enkazda Tespit Edildi">Enkazda Tespit Edildi</option>
-                <option value="Kurtarıldı / Eşleşti">Kurtarıldı / Eşleşti</option>
-            </select>
-        </div>
-        <button type="submit" class="btn-ekle">+ Tabloya Ekle</button>
-    </form>
+    <div class="content">
+        <!-- Tablo İçi Hızlı Kayıt Ekleme -->
+        <form class="add-form" id="hizliKayitFormu" onsubmit="hizliKayitEkle(event)">
+            <div class="form-group">
+                <label>Ad Soyad / Tanım *</label>
+                <input type="text" id="yeniAd" placeholder="Örn: Ali Veli" required>
+            </div>
+            <div class="form-group">
+                <label>Yaş</label>
+                <input type="text" id="yeniYas" placeholder="Örn: 28">
+            </div>
+            <div class="form-group">
+                <label>Enkaz / Son Konum *</label>
+                <input type="text" id="yeniKonum" placeholder="Örn: A Blok 2. Kat" required>
+            </div>
+            <div class="form-group">
+                <label>Eşkal / Kıyafet</label>
+                <input type="text" id="yeniEskal" placeholder="Örn: Yeşil mont">
+            </div>
+            <div class="form-group">
+                <label>Durum</label>
+                <select id="yeniDurum">
+                    <option value="Aranıyor">Aranıyor</option>
+                    <option value="Enkazda Tespit Edildi">Enkazda Tespit Edildi</option>
+                    <option value="Kurtarıldı / Eşleşti">Kurtarıldı / Eşleşti</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-add">+ Kayıt Ekle</button>
+        </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Ad Soyad</th>
-                <th>Yaş</th>
-                <th>Konum</th>
-                <th>Eşkal</th>
-                <th>Durum</th>
-                <th>Kaynak</th>
-                <th>Saat</th>
-                <th>İşlemler</th>
-            </tr>
-        </thead>
-        <tbody id="tabloGovdesi"></tbody>
-    </table>
+        <!-- Veri Tablosu -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Yaş</th>
+                        <th>Konum</th>
+                        <th>Eşkal</th>
+                        <th>Durum</th>
+                        <th>Kaynak</th>
+                        <th>Saat</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="tabloGovdesi"></tbody>
+            </table>
+        </div>
+    </div>
 
     <script>
         function kayitlariGetir() {
@@ -209,17 +263,16 @@
         function hizliKayitEkle(e) {
             e.preventDefault();
             const liste = kayitlariGetir();
-            const yeniKayit = {
+            liste.push({
                 id: Math.floor(100 + Math.random() * 900),
                 adSoyad: document.getElementById('yeniAd').value.trim(),
                 yas: document.getElementById('yeniYas').value.trim() || "-",
                 konum: document.getElementById('yeniKonum').value.trim(),
                 eskal: document.getElementById('yeniEskal').value.trim() || "-",
                 durum: document.getElementById('yeniDurum').value,
-                kaynak: "Komuta Merkezi Manuel",
+                kaynak: "Komuta Merkezi",
                 tarih: new Date().toLocaleTimeString('tr-TR')
-            };
-            liste.push(yeniKayit);
+            });
             kayitlariKaydet(liste);
             document.getElementById('hizliKayitFormu').reset();
         }
@@ -239,7 +292,7 @@
         function tabloyaCikar() {
             const liste = kayitlariGetir();
             if (liste.length === 0) {
-                alert("Dışa aktarılacak kayıt bulunamadı. Önce yukarıdaki formdan kayıt ekleyin.");
+                alert("Dışa aktarılacak kayıt bulunamadı.");
                 return;
             }
             let csv = "\uFEFFID;Ad Soyad;Yaş;Konum;Eşkal;Durum;Kaynak;Saat\n";
@@ -249,7 +302,7 @@
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `Afet_Eslestirme_Tablosu_${new Date().toLocaleDateString('tr-TR')}.csv`;
+            link.download = `AR-KUT_Kayip_Eslestirme_Tablosu_${new Date().toLocaleDateString('tr-TR')}.csv`;
             link.click();
         }
 
@@ -260,14 +313,14 @@
             tbody.innerHTML = "";
 
             if (liste.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding:25px;">Henüz kayıt bulunmuyor. Yukarıdaki formdan yeni kayıt ekleyebilirsiniz.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#9ca3af; padding:28px;">Henüz kayıt bulunmuyor. Yukarıdaki formdan yeni kayıt ekleyebilirsiniz.</td></tr>`;
                 return;
             }
 
             liste.forEach((k, index) => {
                 const tespitMi = (k.durum || '').includes('Tespit');
                 const tr = document.createElement('tr');
-                if (tespitMi) tr.className = 'satir-tespit';
+                if (tespitMi) tr.className = 'row-alert';
 
                 tr.innerHTML = `
                     <td>#${k.id || index + 1}</td>
@@ -279,8 +332,8 @@
                     <td>${k.kaynak || 'Form'}</td>
                     <td>${k.tarih || '-'}</td>
                     <td>
-                        <button class="btn-eslestir" onclick="durumEslestir(${index})">✓ Eşleştir</button>
-                        <button class="btn-satir-sil" onclick="kayitSil(${index})">Sil</button>
+                        <button class="btn-match" onclick="durumEslestir(${index})">✓ Eşleştir</button>
+                        <button class="btn-del" onclick="kayitSil(${index})">Sil</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -308,6 +361,5 @@
 
         document.addEventListener('DOMContentLoaded', tabloyuCiz);
     </script>
-
 </body>
 </html>

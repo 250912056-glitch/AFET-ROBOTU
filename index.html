@@ -37,7 +37,7 @@
             max-width: 1120px;
         }
 
-        /* Üst Telemetri & Sistem Çıkış Şeridi */
+        /* Üst Telemetri & Acil Durdurma Şeridi */
         .top-bar {
             background: rgba(17, 24, 39, 0.85);
             backdrop-filter: blur(10px);
@@ -75,38 +75,22 @@
             box-shadow: 0 0 8px var(--accent-emerald);
         }
 
-        .top-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
         .btn-estop {
             background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
             color: #fff;
             border: 1px solid #f87171;
-            padding: 8px 14px;
+            padding: 8px 16px;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.6px;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.35);
         }
-        .btn-estop:hover { transform: translateY(-1px); }
-
-        .btn-system-exit {
-            background: #1f2937;
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-system-exit:hover {
-            background: rgba(239, 68, 68, 0.15);
+        .btn-estop:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.55);
         }
 
         /* Başlık Alanı */
@@ -222,22 +206,16 @@
             color: var(--text-secondary);
         }
 
-        /* Her Kartta Giriş + Çıkış Yan Yana */
-        .card-main-actions {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 8px;
-        }
-
         .btn-primary {
             display: block;
+            width: 100%;
             text-align: center;
             background: #2563eb;
             color: #fff;
             text-decoration: none;
             font-weight: 600;
             font-size: 13.5px;
-            padding: 11px 12px;
+            padding: 12px 16px;
             border-radius: 8px;
             transition: background 0.2s;
         }
@@ -245,23 +223,6 @@
 
         .btn-emerald { background: #059669; }
         .btn-emerald:hover { background: #047857; }
-
-        .btn-card-exit {
-            background: rgba(239, 68, 68, 0.12);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 11px 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-card-exit:hover {
-            background: #dc2626;
-            color: #fff;
-        }
 
         .sub-actions {
             display: grid;
@@ -345,17 +306,14 @@
 <body>
 
 <div class="container">
-    <!-- Üst Telemetri & Sistem Çıkış Şeridi -->
+    <!-- Üst Telemetri & Acil Durdurma Şeridi -->
     <div class="top-bar">
         <div class="telemetry-list">
             <div class="telemetry-item"><span class="pulse-dot"></span>Ağ: <strong>AfetRobotu_Ag</strong></div>
-            <div class="telemetry-item"><span class="pulse-dot"></span>Sürüş: <strong>192.168.4.1</strong></div>
-            <div class="telemetry-item"><span class="pulse-dot"></span>Kamera: <strong>192.168.4.2</strong></div>
+            <div class="telemetry-item"><span class="pulse-dot"></span>Sürüş Ünitesi: <strong>192.168.4.1</strong></div>
+            <div class="telemetry-item"><span class="pulse-dot"></span>Kamera Ünitesi: <strong>192.168.4.2</strong></div>
         </div>
-        <div class="top-actions">
-            <button type="button" class="btn-estop" onclick="acilDurdur()">ACİL DURDUR (STOP)</button>
-            <button type="button" class="btn-system-exit" onclick="sistemdenCik()">✕ Sistemden Çık</button>
-        </div>
+        <button type="button" class="btn-estop" onclick="acilDurdur()">ACİL DURDURMA (STOP)</button>
     </div>
 
     <!-- Başlık -->
@@ -390,35 +348,26 @@
         </div>
     </div>
 
-    <!-- 3 Ana Modül Kartı (Her Birinde Giriş + Çıkış Butonu Var) -->
+    <!-- 3 Ana Modül Kartı -->
     <div class="modules-grid">
-        <!-- Modül 1 -->
         <div class="module-card">
             <div>
                 <span class="module-tag tag-blue">MODÜL 01 • SAHA İHBAR</span>
                 <h2>Kayıp Bildirim Formu</h2>
                 <p>Afetzede yakınlarının veya saha ekiplerinin kayıp kişi kimlik, son konum ve eşkal bilgilerini sisteme aktardığı giriş noktası.</p>
             </div>
-            <div class="card-main-actions">
-                <a href="form.html" class="btn-primary">Giriş Yap →</a>
-                <button type="button" class="btn-card-exit" onclick="modulCikis('Kayıp Bildirim Formu')">✕ Çıkış</button>
-            </div>
+            <a href="form.html" class="btn-primary">İhbar Formunu Aç →</a>
         </div>
 
-        <!-- Modül 2 -->
         <div class="module-card">
             <div>
                 <span class="module-tag tag-red">MODÜL 02 • ROBOT & TELEMETRİ</span>
                 <h2>Operatör Kontrol Paneli</h2>
                 <p>ESP32-CAM canlı enkaz görüntüsü, yüksek güçlü LED aydınlatma kontrolü, sürüş manevraları ve canlı kişi işaretleme konsolu.</p>
             </div>
-            <div class="card-main-actions">
-                <a href="kontrol.html" class="btn-primary">Giriş Yap →</a>
-                <button type="button" class="btn-card-exit" onclick="modulCikis('Operatör Kontrol Paneli')">✕ Çıkış</button>
-            </div>
+            <a href="kontrol.html" class="btn-primary">Kontrol Konsolunu Aç →</a>
         </div>
 
-        <!-- Modül 3 -->
         <div class="module-card featured">
             <div>
                 <span class="module-tag tag-emerald">MODÜL 03 • KRİZ VERİTABANI</span>
@@ -426,10 +375,7 @@
                 <p>Gelen tüm ihbarların ve robot kamera tespitlerinin çapraz eşleştirildiği, anlık durum takibi ve raporlama yapılan ana merkez.</p>
             </div>
             <div>
-                <div class="card-main-actions">
-                    <a href="tablo.html" class="btn-primary btn-emerald">Giriş Yap →</a>
-                    <button type="button" class="btn-card-exit" onclick="modulCikis('Kayıp Eşleştirme Tablosu')">✕ Çıkış</button>
-                </div>
+                <a href="tablo.html" class="btn-primary btn-emerald">Eşleştirme Tablosunu Aç →</a>
                 <div class="sub-actions">
                     <a href="form.html" class="btn-outline">+ Kayıt Ekle</a>
                     <button type="button" class="btn-outline" onclick="tabloyaCikar()">📤 Tabloya Çıkar</button>
@@ -462,17 +408,6 @@
         const kurtarilanSayisi = kayitlar.filter(k => (k.durum || '').includes('Kurtarıldı') || (k.durum || '').includes('Eşleşti')).length;
         document.getElementById('statTespit').textContent = tespitSayisi;
         document.getElementById('statKurtarilan').textContent = kurtarilanSayisi;
-    }
-
-    function modulCikis(modulAdi) {
-        alert(modulAdi + " oturumu sonlandırıldı. Ana Komuta Merkezindesiniz.");
-    }
-
-    function sistemdenCik() {
-        if (confirm("Komuta Merkezi oturumunu kapatıp çıkış yapmak istiyor musunuz?")) {
-            window.close();
-            document.body.innerHTML = "<div style='text-align:center; margin-top:20vh; font-family:sans-serif;'><h2>Oturum Kapatıldı</h2><p style='color:#9ca3af;'>Tekrar giriş yapmak için sayfayı yenileyin.</p><button onclick='location.reload()' style='padding:10px 20px; border-radius:8px; border:none; background:#2563eb; color:white; cursor:pointer; font-weight:bold;'>Tekrar Giriş Yap</button></div>";
-        }
     }
 
     function acilDurdur() {

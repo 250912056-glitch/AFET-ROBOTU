@@ -1,38 +1,313 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afet Robotu - Acil Durum Yönetim Tablosu</title>
+    <title>Acil Durum Kayıp Eşleştirme Tablosu</title>
     <link rel="stylesheet" href="tablo.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 25px;
+        }
+        .ust-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .ust-bar h1 {
+            margin: 0;
+            color: #38bdf8;
+            font-size: 24px;
+        }
+        .ust-aksiyonlar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-ust {
+            background: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-ust:hover { background: #38bdf822; }
+        .btn-ust.yesil {
+            background: #10b981;
+            color: #022c22;
+            border-color: #10b981;
+        }
+        .btn-ust.yesil:hover { background: #34d399; }
+
+        .ekle-formu {
+            background: #1e293b;
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+        .form-grup {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-grup label {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .form-grup input, .form-grup select {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-ekle {
+            background: #10b981;
+            color: #022c22;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-ekle:hover { background: #34d399; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+        }
+        th {
+            background: #020617;
+            color: #38bdf8;
+        }
+        .satir-tespit {
+            background: #7f1d1d44;
+        }
+        .btn-satir-sil {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-eslestir {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        @media print {
+            .ekle-formu, .ust-aksiyonlar, th:last-child, td:last-child { display: none !important; }
+            body { background: #fff; color: #000; }
+            table, th, td { border: 1px solid #ccc; color: #000; background: #fff; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="yonetim-paneli">
-    <div class="panel-baslik">
-        <h2>Acil Durum Kayıp & Eşleştirme Tablosu</h2>
-        <span class="kayit-sayaci">Toplam Kayıt: 0</span>
+    <div class="ust-bar">
+        <h1>📋 Acil Durum Kayıp Eşleştirme Tablosu (<span id="kayitSayaci">0</span> Kayıt)</h1>
+        <div class="ust-aksiyonlar">
+            <button type="button" class="btn-ust yesil" onclick="tabloyaCikar()">📤 Tabloya Çıkar (Excel / CSV)</button>
+            <button type="button" class="btn-ust" onclick="window.print()">🖨️ Yazdır / PDF</button>
+            <a href="index.html" class="btn-ust">← Ana Komuta Merkezi</a>
+        </div>
     </div>
+
+    <!-- Doğrudan Tablo İçi Hızlı Kayıt Ekleme Formu -->
+    <form class="ekle-formu" id="hizliKayitFormu" onsubmit="hizliKayitEkle(event)">
+        <div class="form-grup">
+            <label>Ad Soyad / Tanım *</label>
+            <input type="text" id="yeniAd" placeholder="Örn: Ali Veli" required>
+        </div>
+        <div class="form-grup">
+            <label>Yaş</label>
+            <input type="text" id="yeniYas" placeholder="Örn: 28">
+        </div>
+        <div class="form-grup">
+            <label>Enkaz / Son Konum *</label>
+            <input type="text" id="yeniKonum" placeholder="Örn: A Blok 2. Kat" required>
+        </div>
+        <div class="form-grup">
+            <label>Eşkal / Kıyafet Bilgisi</label>
+            <input type="text" id="yeniEskal" placeholder="Örn: Yeşil mont">
+        </div>
+        <div class="form-grup">
+            <label>Durum</label>
+            <select id="yeniDurum">
+                <option value="Aranıyor">Aranıyor</option>
+                <option value="Enkazda Tespit Edildi">Enkazda Tespit Edildi</option>
+                <option value="Kurtarıldı / Eşleşti">Kurtarıldı / Eşleşti</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-ekle">+ Tabloya Ekle</button>
+    </form>
 
     <table>
         <thead>
             <tr>
-                <th>Fotoğraf</th>
+                <th>ID</th>
                 <th>Ad Soyad</th>
-                <th>Eşkal / Konum</th>
-                <th>İletişim</th>
-                <th>Kaynak</th>
+                <th>Yaş</th>
+                <th>Konum</th>
+                <th>Eşkal</th>
                 <th>Durum</th>
-                <th>İşlem</th>
+                <th>Kaynak</th>
+                <th>Saat</th>
+                <th>İşlemler</th>
             </tr>
         </thead>
-        <tbody id="tabloVerileri">
-            <!-- Veriler tablo.js tarafından otomatik buraya yüklenecek -->
-        </tbody>
+        <tbody id="tabloGovdesi"></tbody>
     </table>
-</div>
 
-<!-- JavaScript veritabanı ve eşleştirme motorunu bağlıyoruz -->
-<script src="tablo.js"></script>
+    <script>
+        function kayitlariGetir() {
+            return JSON.parse(localStorage.getItem('afetKayitlari')) || [];
+        }
+
+        function kayitlariKaydet(liste) {
+            localStorage.setItem('afetKayitlari', JSON.stringify(liste));
+            tabloyuCiz();
+        }
+
+        function hizliKayitEkle(e) {
+            e.preventDefault();
+            const liste = kayitlariGetir();
+            const yeniKayit = {
+                id: Math.floor(100 + Math.random() * 900),
+                adSoyad: document.getElementById('yeniAd').value.trim(),
+                yas: document.getElementById('yeniYas').value.trim() || "-",
+                konum: document.getElementById('yeniKonum').value.trim(),
+                eskal: document.getElementById('yeniEskal').value.trim() || "-",
+                durum: document.getElementById('yeniDurum').value,
+                kaynak: "Komuta Merkezi Manuel",
+                tarih: new Date().toLocaleTimeString('tr-TR')
+            };
+            liste.push(yeniKayit);
+            kayitlariKaydet(liste);
+            document.getElementById('hizliKayitFormu').reset();
+        }
+
+        function durumEslestir(index) {
+            const liste = kayitlariGetir();
+            liste[index].durum = "Kurtarıldı / Eşleşti";
+            kayitlariKaydet(liste);
+        }
+
+        function kayitSil(index) {
+            const liste = kayitlariGetir();
+            liste.splice(index, 1);
+            kayitlariKaydet(liste);
+        }
+
+        function tabloyaCikar() {
+            const liste = kayitlariGetir();
+            if (liste.length === 0) {
+                alert("Dışa aktarılacak kayıt bulunamadı. Önce yukarıdaki formdan kayıt ekleyin.");
+                return;
+            }
+            let csv = "\uFEFFID;Ad Soyad;Yaş;Konum;Eşkal;Durum;Kaynak;Saat\n";
+            liste.forEach(k => {
+                csv += `${k.id || ''};${k.adSoyad || ''};${k.yas || ''};${k.konum || ''};${k.eskal || ''};${k.durum || ''};${k.kaynak || ''};${k.tarih || ''}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Afet_Eslestirme_Tablosu_${new Date().toLocaleDateString('tr-TR')}.csv`;
+            link.click();
+        }
+
+        function tabloyuCiz() {
+            const liste = kayitlariGetir();
+            const tbody = document.getElementById('tabloGovdesi');
+            document.getElementById('kayitSayaci').textContent = liste.length;
+            tbody.innerHTML = "";
+
+            if (liste.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding:25px;">Henüz kayıt bulunmuyor. Yukarıdaki formdan yeni kayıt ekleyebilirsiniz.</td></tr>`;
+                return;
+            }
+
+            liste.forEach((k, index) => {
+                const tespitMi = (k.durum || '').includes('Tespit');
+                const tr = document.createElement('tr');
+                if (tespitMi) tr.className = 'satir-tespit';
+
+                tr.innerHTML = `
+                    <td>#${k.id || index + 1}</td>
+                    <td><strong>${k.adSoyad || '-'}</strong></td>
+                    <td>${k.yas || '-'}</td>
+                    <td>${k.konum || '-'}</td>
+                    <td>${k.eskal || '-'}</td>
+                    <td><strong>${k.durum || 'Aranıyor'}</strong></td>
+                    <td>${k.kaynak || 'Form'}</td>
+                    <td>${k.tarih || '-'}</td>
+                    <td>
+                        <button class="btn-eslestir" onclick="durumEslestir(${index})">✓ Eşleştir</button>
+                        <button class="btn-satir-sil" onclick="kayitSil(${index})">Sil</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'afetKayitlari') {
+                const guncel = JSON.parse(e.newValue || '[]');
+                const sonKayit = guncel[guncel.length - 1];
+                if (sonKayit && (sonKayit.durum || '').includes('Tespit')) {
+                    try {
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = ctx.createOscillator();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(880, ctx.currentTime);
+                        osc.connect(ctx.destination);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.3);
+                    } catch (err) {}
+                }
+            }
+            tabloyuCiz();
+        });
+
+        document.addEventListener('DOMContentLoaded', tabloyuCiz);
+    </script>
+
 </body>
 </html>

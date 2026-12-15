@@ -185,6 +185,20 @@
         }
         .btn-ikincil:hover { background: #10b98122; }
 
+        .btn-cikar {
+            background: transparent;
+            color: #38bdf8;
+            border: 1px solid #38bdf8;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 9px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-cikar:hover { background: #38bdf822; }
+
         .btn-sil {
             background: transparent;
             color: #f87171;
@@ -196,6 +210,7 @@
             border-radius: 8px;
             cursor: pointer;
             transition: background 0.2s;
+            grid-column: span 2;
         }
         .btn-sil:hover { background: #ef444422; }
 
@@ -295,8 +310,9 @@
             <div class="buton-grubu">
                 <a href="tablo.html" target="_blank" class="btn-ac btn-acil">Eşleştirme Tablosunu Aç →</a>
                 <div class="alt-buton-satiri">
-                    <a href="tablo.html#yeni-kayit" target="_blank" class="btn-ikincil">+ Kayıt Ekle</a>
-                    <button type="button" class="btn-sil" onclick="tumKayitlariSil()">🗑️ Kayıtları Sil</button>
+                    <a href="form.html" target="_blank" class="btn-ikincil">+ Kayıt Ekle</a>
+                    <button type="button" class="btn-cikar" onclick="tabloyaCikar()">📤 Tabloya Çıkar</button>
+                    <button type="button" class="btn-sil" onclick="tumKayitlariSil()">🗑️ Tüm Kayıtları Sil</button>
                 </div>
             </div>
         </div>
@@ -307,7 +323,7 @@
         <span>🛠️ Saha & Sunum Hızlı Araçları:</span>
         <div class="arac-butonlar">
             <button type="button" class="btn-arac btn-demo" onclick="demoVerisiYukle()">⚡ Demo Verisi Yükle</button>
-            <button type="button" class="btn-arac" onclick="csvIndir()">📥 Raporu İndir (CSV)</button>
+            <button type="button" class="btn-arac" onclick="tabloyaCikar()">📤 Tabloya Çıkar (Excel / CSV)</button>
             <button type="button" class="btn-arac" onclick="alarmSesiCal()">🔔 Alarm Testi</button>
         </div>
     </div>
@@ -359,10 +375,10 @@
             alert("⚡ 4 adet örnek afetzede ve kamera tespiti kaydı tabloya yüklendi!");
         }
 
-        function csvIndir() {
+        function tabloyaCikar() {
             const kayitlar = kayitlariGetir();
             if (kayitlar.length === 0) {
-                alert("İndirilecek kayıt bulunamadı. Önce kayıt ekleyin veya Demo Verisi Yükle butonuna basın.");
+                alert("Çıkarılacak kayıt bulunamadı. Önce kayıt ekleyin veya Demo Verisi Yükle butonuna basın.");
                 return;
             }
             let csv = "\uFEFFID;Ad Soyad;Yaş;Konum;Eşkal;Durum;Kaynak;Saat\n";
@@ -372,7 +388,7 @@
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `Afet_Kayip_Raporu_${new Date().toLocaleDateString('tr-TR')}.csv`;
+            link.download = `Afet_Eslestirme_Tablosu_${new Date().toLocaleDateString('tr-TR')}.csv`;
             link.click();
         }
 

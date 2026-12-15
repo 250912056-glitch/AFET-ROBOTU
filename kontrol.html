@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Afet Robotu - Operatör Kontrol Paneli</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a202c; color: white; margin: 0; padding: 20px; }
+        .konteyner { max-width: 600px; margin: auto; background: #2d3748; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        h2 { margin-top: 0; border-bottom: 1px solid #4a5568; padding-bottom: 10px; font-size: 18px; }
+        
+        /* Kamera Alanı */
+        .kamera-kutusu { background: #000; border-radius: 8px; overflow: hidden; text-align: center; position: relative; min-height: 240px; display: flex; align-items: center; justify-content: center; border: 2px solid #4a5568; }
+        #esp32Kamera { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+        .tespit-alani { display: flex; gap: 8px; margin-top: 12px; }
+        .tespit-alani input { flex: 1; padding: 10px; border-radius: 6px; border: none; outline: none; }
+        .btn-tespit { background: #e53e3e; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .btn-tespit:hover { background: #c53030; }
+
+        /* Yön Kontrol Tuşları */
+        .yon-paneli { display: grid; grid-template-columns: repeat(3, 80px); gap: 10px; justify-content: center; margin-top: 25px; }
+        .yon-btn { background: #3182ce; color: white; border: none; padding: 18px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; user-select: none; }
+        .yon-btn:active { background: #2b6cb0; transform: scale(0.96); }
+        .btn-dur { background: #dd6b20; }
+        .durum-cubugu { margin-top: 15px; text-align: center; font-size: 13px; color: #a0aec0; }
+    </style>
+</head>
+<body>
+
+<div class="konteyner">
+    <h2>ESP32-CAM Canlı Görüntü & Tespit (Kişi 2)</h2>
+    
+    <!-- Kamera Görüntüsü (Donanım gelince src kısmına ESP32-CAM IP adresi yazılacak) -->
+    <div class="kamera-kutusu">
+        <img id="esp32Kamera" src="" alt="ESP32-CAM Yayın Bekleniyor (192.168.4.2)">
+    </div>
+
+    <!-- Kişi 4'ün Tablosuna Veri Gönderen Tespit Çubuğu -->
+    <div class="tespit-alani">
+        <input type="text" id="kameraNotu" placeholder="Tespit notu (Örn: B Blok girişi kırmızı montlu kişi)">
+        <button class="btn-tespit" onclick="kisiIsaretleVeGonder()">Kameradan İşaretle</button>
+    </div>
+
+    <h2 style="margin-top: 25px;">Robot Sürüş Kontrolü</h2>
+    <div class="yon-paneli">
+        <div></div>
+        <button class="yon-btn" onmousedown="komutGonder('ILERI')" onmouseup="komutGonder('DUR')">▲<br>İLERİ</button>
+        <div></div>
+        
+        <button class="yon-btn" onmousedown="komutGonder('SOL')" onmouseup="komutGonder('DUR')">◀<br>SOL</button>
+        <button class="yon-btn btn-dur" onclick="komutGonder('DUR')">■<br>DUR</button>
+        <button class="yon-btn" onmousedown="komutGonder('SAG')" onmouseup="komutGonder('DUR')">▶<br>SAĞ</button>
+        
+        <div></div>
+        <button class="yon-btn" onmousedown="komutGonder('GERI')" onmouseup="komutGonder('DUR')">▼<br>GERİ</button>
+        <div></div>
+    </div>
+
+    <div class="durum-cubugu" id="komutDurumu">Robot Durumu: Bağlantı Bekleniyor (Hazır)</div>
+</div>
+
+<!-- Kişi 4'ün Veritabanı ve Tablo Motoru ile Bağlantı -->
+<script src="tablo.js"></script>
+<script src="kontrol.js"></script>
+</body>
+</html>

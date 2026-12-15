@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -16,6 +17,10 @@
         .btn-tespit { background: #e53e3e; color: white; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
         .btn-tespit:hover { background: #c53030; }
 
+        /* Flaş Butonu */
+        .flas-alani { margin-top: 10px; text-align: right; }
+        #flasBtn { background: #d69e2e; color: #1a202c; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
         /* Yön Kontrol Tuşları */
         .yon-paneli { display: grid; grid-template-columns: repeat(3, 80px); gap: 10px; justify-content: center; margin-top: 25px; }
         .yon-btn { background: #3182ce; color: white; border: none; padding: 18px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; user-select: none; }
@@ -29,15 +34,18 @@
 <div class="konteyner">
     <h2>ESP32-CAM Canlı Görüntü & Tespit (Kişi 2)</h2>
     
-    <!-- Kamera Görüntüsü (Donanım gelince src kısmına ESP32-CAM IP adresi yazılacak) -->
     <div class="kamera-kutusu">
         <img id="esp32Kamera" src="" alt="ESP32-CAM Yayın Bekleniyor (192.168.4.2)">
     </div>
 
-    <!-- Kişi 4'ün Tablosuna Veri Gönderen Tespit Çubuğu -->
     <div class="tespit-alani">
         <input type="text" id="kameraNotu" placeholder="Tespit notu (Örn: B Blok girişi kırmızı montlu kişi)">
         <button class="btn-tespit" onclick="kisiIsaretleVeGonder()">Kameradan İşaretle</button>
+    </div>
+
+    <!-- 4. Hafta Karanlık Ortam Flaş Butonu -->
+    <div class="flas-alani">
+        <button id="flasBtn" onclick="flasDegistir()">💡 Enkaz Flaşını Aç</button>
     </div>
 
     <h2 style="margin-top: 25px;">Robot Sürüş Kontrolü</h2>

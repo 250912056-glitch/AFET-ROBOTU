@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afet Robotu - Ana Komuta Merkezi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .baslik-alani {
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+        .baslik-alani h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            color: #38bdf8;
+        }
+        .baslik-alani p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+        .kart-izgara {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 920px;
+        }
+        .modul-kart {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .modul-kart:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+        }
+        .etiket {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .etiket-1 { background: #1d4ed8; color: #dbeafe; }
+        .etiket-2 { background: #b91c1c; color: #fee2e2; }
+        .etiket-4 { background: #047857; color: #d1fae5; }
+
+        .modul-kart h2 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+        .modul-kart p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 20px 0;
+        }
+        .btn-ac {
+            display: block;
+            text-align: center;
+            background: #38bdf8;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .btn-ac:hover {
+            background: #7dd3fc;
+        }
+        .alt-bilgi {
+            margin-top: auto;
+            padding-top: 40px;
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="baslik-alani">
+        <h1>Afet Arama-Kurtarma Robotu Komuta Merkezi</h1>
+        <p>Tüm ekip modüllerine tek ekrandan erişim sağlayın. Girilen ihbarlar ve kamera tespitleri otomatik olarak senkronize edilir.</p>
+    </div>
+
+    <div class="kart-izgara">
+        <!-- Kişi 1 Modülü -->
+        <div class="modul-kart">
+            <div>
+                <span class="etiket etiket-1">Kişi 1 • İhbar Girişi (Yol A)</span>
+                <h2>Kayıp Bildirim Formu</h2>
+                <p>Vatandaşların veya saha ekiplerinin kayıp kişi bilgilerini, eşkalini ve fotoğrafını sisteme girdiği ekran.</p>
+            </div>
+            <a href="form.html" target="_blank" class="btn-ac">Form Ekranını Aç →</a>
+        </div>
+
+        <!-- Kişi 2 Modülü -->
+        <div class="modul-kart">
+            <div>
+                <span class="etiket etiket-2">Kişi 2 • Operatör & Kamera (Yol B)</span>
+                <h2>Robot Kontrol Paneli</h2>
+                <p>ESP32-CAM canlı kamera yayını, karanlık enkaz flaşı kontrolü, robot sürüş tuşları ve anlık kişi işaretleme ekranı.</p>
+            </div>
+            <a href="kontrol.html" target="_blank" class="btn-ac">Kontrol Panelini Aç →</a>
+        </div>
+
+        <!-- Kişi 4 Modülü -->
+        <div class="modul-kart">
+            <div>
+                <span class="etiket etiket-4">Kişi 4 • Merkez Veritabanı</span>
+                <h2>Yönetim & Eşleştirme Tablosu</h2>
+                <p>Gelen tüm ihbarların ve kamera tespitlerinin toplandığı, otomatik eşleştirme ve durum takibi yapılan ana panel.</p>
+            </div>
+            <a href="tablo.html" target="_blank" class="btn-ac">Yönetim Tablosunu Aç →</a>
+        </div>
+    </div>
+
+    <div class="alt-bilgi">
+        Yerel Ağ Bağlantısı: <strong>AfetRobotu_Ag</strong> | Motor IP: <strong>192.168.4.1</strong> | Kamera IP: <strong>192.168.4.2</strong>
+    </div>
+
+</body>
+</html>
